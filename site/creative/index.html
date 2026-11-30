@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hirak Banerjee: film and music</title>
-<meta name="description" content="Short films and music by Hirak Banerjee: Echoes of Silence, Ehsaas, and the singles Unkaheen and Sach.">
+<title>Hirak Banerjee: creative work</title>
+<meta name="description" content="Short films, music and photo work by Hirak Banerjee: Echoes of Silence, Ehsaas, and the singles Unkaheen and Sach.">
 <link rel="stylesheet" href="../site.css">
 </head>
-<body>
+<body class="cre">
 <div class="wrap">
 
   <header>
     <span class="name">Hirak Banerjee</span>
-    <nav><a href="../">Engineering</a><a class="here" href="./">Film and music</a><a href="#contact">Contact</a></nav>
+    <nav><a href="../">Engineering</a><a class="here" href="./">Creative</a><a href="#contact">Contact</a></nav>
   </header>
 
   <div class="intro">
@@ -96,9 +96,27 @@
 
 </div>
 <script>
-  document.getElementById('film').addEventListener('click', function () {
-    this.style.aspectRatio = '16/9'; this.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/BrDq1m8Suaw?autoplay=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Short film"></iframe>';
+  document.documentElement.className = 'js';
+  var film = document.getElementById('film');
+  // Pressing play dims everything around the film. It comes back when the film leaves the screen.
+  film.addEventListener('click', function () {
+    if (film.querySelector('iframe')) return;
+    document.body.classList.add('dark');
+    film.style.aspectRatio = '16/9';
+    film.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/BrDq1m8Suaw?autoplay=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Short film"></iframe>';
   });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (e) {
+      if (!e[0].isIntersecting) document.body.classList.remove('dark');
+      else if (film.querySelector('iframe')) document.body.classList.add('dark');
+    }, { threshold: 0.15 }).observe(film);
+    var seen = new IntersectionObserver(function (es) {
+      es.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('in'); seen.unobserve(x.target); } });
+    }, { threshold: 0.3 });
+    document.querySelectorAll('.strip, .four').forEach(function (el) { seen.observe(el); });
+  } else {
+    document.querySelectorAll('.strip, .four').forEach(function (el) { el.classList.add('in'); });
+  }
 </script>
 </body>
 </html>
