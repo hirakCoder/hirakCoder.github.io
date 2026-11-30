@@ -51,6 +51,7 @@
     header .name { display:block; margin-bottom:6px; }
     header nav { white-space:nowrap; }
     header nav a { margin-left:0; margin-right:18px; }
+    .lamp { margin-left:-8px; padding:2px 4px; }
     .intro { padding:52px 0 40px; } .intro p { font-size:19px; }
     .strip { grid-template-columns:repeat(3, 1fr); }
     .four { grid-template-columns:repeat(2, 1fr); }
@@ -86,4 +87,48 @@
     .sec { grid-template-columns:1fr; gap:14px; padding:34px 0 38px; }
     .shots { flex-wrap:wrap; } .shots img { width:calc((100% - 16px)/3); }
     table.plainrows td { padding-right:12px; }
+  }
+
+  /* creative page: a little movement */
+  @view-transition { navigation:auto; }
+  /* the creative page is dark; when the film plays, everything around it dims further */
+  html:has(body.cre) { background:#0b0b0b; color-scheme:dark; }
+  body.cre { --ink:#ececec; --soft:#8f8f8f; --line:#262626; --page:#0b0b0b; transition:background-color .9s ease, color .9s ease; }
+  /* the lantern: lit, the page is light. While the film plays it is dark either way. */
+  html:has(body.cre.lit:not(.dark)) { background:#fbf8f2; color-scheme:light; }
+  body.cre.lit:not(.dark) { --ink:#17140f; --soft:#6f685d; --line:#e6dfd2; --page:#fbf8f2; }
+  html:has(body.cre) { transition:background-color .9s ease; }
+  .cre .wrap * { transition:color .9s ease, border-color .9s ease; }
+  .cre header, .cre .intro, .cre .four, .cre .piece > h2, .cre .piece > p, .cre .piece ~ .piece, .cre .plain, .cre footer { transition:opacity 1s ease, color .9s ease, border-color .9s ease; }
+  .lamp { background:none; border:0; padding:4px; margin:0 0 0 18px; color:var(--soft); cursor:pointer; vertical-align:-7px; line-height:0; }
+  .lamp:hover, .lamp:focus-visible { color:var(--ink); }
+  .lamp .glow { fill:transparent; transition:fill .5s ease; transform-origin:12px 22px; }
+  .lit .lamp { color:var(--ink); }
+  .lit .lamp .glow { fill:#f0a22e; animation:flame 2.6s ease-in-out infinite; }
+  .lit .lamp svg { filter:drop-shadow(0 0 5px rgba(240,162,46,.55)); }
+  @keyframes flame { 0%,100% { transform:scale(1) rotate(0); } 30% { transform:scale(1.06,.95) rotate(-2deg); } 60% { transform:scale(.96,1.07) rotate(2deg); } 80% { transform:scale(1.03,.98) rotate(-1deg); } }
+  .cre.dark header, .cre.dark .intro, .cre.dark .four, .cre.dark .piece > h2, .cre.dark .piece > p, .cre.dark .piece ~ .piece, .cre.dark .plain, .cre.dark footer { opacity:.28; }
+  .cre img { transition:filter .35s ease, opacity .7s ease; }
+
+  .film img { animation:push 26s ease-in-out infinite alternate; transform-origin:62% 45%; }
+  @keyframes push { from { transform:scale(1); } to { transform:scale(1.05); } }
+
+  .js .strip img, .js .four img { opacity:0; }
+  .js .strip.in img, .js .four.in img { opacity:1; }
+  .strip img:nth-child(2), .four img:nth-child(2) { transition-delay:.09s; }
+  .strip img:nth-child(3), .four img:nth-child(3) { transition-delay:.18s; }
+  .strip img:nth-child(4), .four img:nth-child(4) { transition-delay:.27s; }
+  .strip img:nth-child(5) { transition-delay:.36s; }
+  .strip img:nth-child(6) { transition-delay:.45s; }
+  @media (hover:hover) {
+    .strip.in:hover img { filter:brightness(.5); transition:filter .35s ease; transition-delay:0s; }
+    .strip.in:hover img:hover { filter:none; }
+    .covers img { transition:transform .5s cubic-bezier(.2,.7,.2,1); }
+    .covers a:hover img { transform:scale(1.015); }
+  }
+  @media (prefers-reduced-motion:reduce) {
+    @view-transition { navigation:none; }
+    .film img, .lit .lamp .glow { animation:none; }
+    .cre *, body.cre { transition:none !important; }
+    .js .strip img, .js .four img { opacity:1; }
   }
