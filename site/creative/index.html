@@ -12,7 +12,7 @@
 
   <header>
     <span class="name">Hirak Banerjee</span>
-    <nav><a href="../">Engineering</a><a class="here" href="./">Creative</a><a href="#contact">Contact</a></nav>
+    <nav><a href="../">Engineering</a><a class="here" href="./">Creative</a><a href="#contact">Contact</a><button class="lamp" id="lamp" type="button" aria-pressed="false" aria-label="Light the lantern" title="Light the lantern"><svg viewBox="0 0 24 32" width="18" height="24" aria-hidden="true"><path class="glow" d="M12 22c-2.2 0-2.6-2.4-1.2-4 .9-1 1-1.8 1.2-3 1 1.4 2.6 2.8 2.6 4.6 0 1.400-1 2.400-2.600 2.400z"/><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M7.500 9C7.500 1.500 16.500 1.500 16.500 9"/><path d="M9.500 9h5l1.500 3h-8z"/><path d="M8 12C4.800 16 4.800 21 8 25h8c3.200-4 3.200-9 0-13"/><path d="M6.500 25h11v3.200h-11z"/><path d="M12 24.800v-2.600"/></g></svg></button></nav>
   </header>
 
   <div class="intro">
@@ -98,6 +98,20 @@
 <script>
   document.documentElement.className = 'js';
   var film = document.getElementById('film');
+  // The lantern in the corner: lit, the page is light. Out, it is dark.
+  var lamp = document.getElementById('lamp');
+  function setLit(on) {
+    document.body.classList.toggle('lit', on);
+    lamp.setAttribute('aria-pressed', on ? 'true' : 'false');
+    lamp.setAttribute('aria-label', on ? 'Put the lantern out' : 'Light the lantern');
+    lamp.title = on ? 'Put the lantern out' : 'Light the lantern';
+  }
+  try { if (localStorage.getItem('lantern') === 'lit') setLit(true); } catch (e) {}
+  lamp.addEventListener('click', function () {
+    var on = !document.body.classList.contains('lit');
+    setLit(on);
+    try { localStorage.setItem('lantern', on ? 'lit' : 'out'); } catch (e) {}
+  });
   // Pressing play dims everything around the film. It comes back when the film leaves the screen.
   film.addEventListener('click', function () {
     if (film.querySelector('iframe')) return;
